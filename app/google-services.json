@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "281411141553",
+    "project_id": "hospitalappointmentapp-d6842",
+    "storage_bucket": "hospitalappointmentapp-d6842.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:281411141553:android:ae06b7f221a578dee58790",
+        "android_client_info": {
+          "package_name": "com.mobappdev.hospitalappointment"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCrpB10rew6AD2XOWyj76hNRjgMSJ8rTiY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

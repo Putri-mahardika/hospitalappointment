@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MedQueue Hospital</string>
+    <string name="app_tagline">Sistem Reservasi &amp; Janji Temu Medis</string>
+
+    <!-- Authentication -->
+    <string name="title_login">Selamat Datang Kembali</string>
+    <string name="subtitle_login">Silakan masuk ke akun MedQueue Hospital Anda</string>
+    <string name="title_register">Buat Akun Baru</string>
+    <string name="subtitle_register">Lengkapi data diri untuk pendaftaran pasien</string>
+    <string name="label_full_name">Nama Lengkap Pasien</string>
+    <string name="label_phone">Nomor Telepon / WhatsApp</string>
+    <string name="label_email">Alamat Email</string>
+    <string name="label_password">Kata Sandi</string>
+    <string name="label_confirm_password">Konfirmasi Kata Sandi / PIN</string>
+    <string name="btn_login">Masuk</string>
+    <string name="btn_register">Daftar</string>
+    <string name="prompt_register">Belum punya akun? Daftar</string>
+    <string name="prompt_login">Sudah punya akun? Masuk</string>
+
+    <!-- Dashboard -->
+    <string name="welcome_user">Halo, %1$s</string>
+    <string name="title_latest_appointment">Janji Temu Mendatang</string>
+    <string name="no_appointment">Belum ada janji temu aktif</string>
+    <string name="title_departments">Layanan Spesialis &amp; Poli</string>
+    <string name="btn_book_new">Buat Janji Temu Baru</string>
+    <string name="btn_history">Riwayat Janji Temu</string>
+    <string name="btn_logout">Keluar</string>
+
+    <!-- Form Booking -->
+    <string name="title_booking_form">Formulir Janji Temu Dokter</string>
+    <string name="label_department">Pilih Poliklinik</string>
+    <string name="label_preferred_date">Tanggal Kunjungan</string>
+    <string name="label_time_slot">Waktu Kunjungan</string>
+    <string name="label_complaint">Keluhan Medis Singkat</string>
+    <string name="label_visit_type">Jenis Kunjungan</string>
+    <string name="visit_first">Kunjungan Pertama</string>
+    <string name="visit_followup">Kontrol Lanjutan</string>
+    <string name="terms_agreement">Saya menyetujui syarat &amp; ketentuan rumah sakit serta bersedia hadir 15 menit sebelum waktu janji temu.</string>
+    <string name="btn_submit_booking">Ajukan Janji Temu</string>
+
+    <!-- Departments -->
+    <string name="dept_umum">Poli Umum</string>
+    <string name="dept_gigi">Poli Gigi</string>
+    <string name="dept_anak">Poli Anak</string>
+    <string name="dept_dalam">Poli Penyakit Dalam</string>
+
+    <!-- Status -->
+    <string name="status_scheduled">Terjadwal</string>
+    <string name="status_completed">Selesai</string>
+    <string name="status_cancelled">Dibatalkan</string>
+</resources>
