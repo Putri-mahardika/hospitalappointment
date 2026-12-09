@@ -8,11 +8,13 @@ public class User {
     private String fullName;
     private String email;
     private String phone;
+    private String role;
     @ServerTimestamp
     private Date createdAt;
 
     public User() {
         // Default constructor required for Firestore serialization
+        this.role = "patient";
     }
 
     public User(String uid, String fullName, String email, String phone) {
@@ -20,6 +22,15 @@ public class User {
         this.fullName = fullName;
         this.email = email;
         this.phone = phone;
+        this.role = "patient";
+    }
+
+    public User(String uid, String fullName, String email, String phone, String role) {
+        this.uid = uid;
+        this.fullName = fullName;
+        this.email = email;
+        this.phone = phone;
+        this.role = role != null ? role : "patient";
     }
 
     public String getUid() {
@@ -52,6 +63,14 @@ public class User {
 
     public void setPhone(String phone) {
         this.phone = phone;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
     }
 
     public Date getCreatedAt() {

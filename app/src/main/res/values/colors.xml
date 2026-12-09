@@ -36,6 +36,12 @@
     <color name="status_completed_text">#15803D</color>
     <color name="status_cancelled_bg">#FEE2E2</color>
     <color name="status_cancelled_text">#B91C1C</color>
+    <color name="status_approved_bg">#DCFCE7</color>
+    <color name="status_approved_text">#15803D</color>
+    <color name="status_rejected_bg">#FEE2E2</color>
+    <color name="status_rejected_text">#B91C1C</color>
+    <color name="status_pending_bg">#FEF3C7</color>
+    <color name="status_pending_text">#B45309</color>
 
     <!-- Basic UI Colors -->
     <color name="black">#FF000000</color>

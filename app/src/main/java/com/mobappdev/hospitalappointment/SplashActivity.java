@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 public class SplashActivity extends AppCompatActivity {
 
@@ -19,14 +20,29 @@ public class SplashActivity extends AppCompatActivity {
 
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
             FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
-            Intent intent;
             if (currentUser != null) {
-                intent = new Intent(SplashActivity.this, MainActivity.class);
+                FirebaseFirestore.getInstance().collection("users").document(currentUser.getUid())
+                        .get()
+                        .addOnSuccessListener(doc -> {
+                            Intent intent;
+                            if (doc.exists() && "admin".equalsIgnoreCase(doc.getString("role"))) {
+                                intent = new Intent(SplashActivity.this, AdminDashboardActivity.class);
+                            } else {
+                                intent = new Intent(SplashActivity.this, MainActivity.class);
+                            }
+                            startActivity(intent);
+                            finish();
+                        })
+                        .addOnFailureListener(e -> {
+                            Intent intent = new Intent(SplashActivity.this, MainActivity.class);
+                            startActivity(intent);
+                            finish();
+                        });
             } else {
-                intent = new Intent(SplashActivity.this, LoginActivity.class);
+                Intent intent = new Intent(SplashActivity.this, LoginActivity.class);
+                startActivity(intent);
+                finish();
             }
-            startActivity(intent);
-            finish();
         }, 1500);
     }
 }

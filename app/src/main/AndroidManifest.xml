@@ -35,9 +35,20 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
-        <!-- Dashboard / Main Activity -->
+        <!-- Dashboard Pasien / Main Activity -->
         <activity
             android:name=".MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Admin Side Activities -->
+        <activity
+            android:name=".AdminDashboardActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".AdminVerifyActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 

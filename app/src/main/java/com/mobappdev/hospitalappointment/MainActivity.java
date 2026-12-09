@@ -63,6 +63,11 @@ public class MainActivity extends AppCompatActivity {
             navigateToLogin();
         });
 
+        binding.btnAdminDashboard.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, AdminDashboardActivity.class);
+            startActivity(intent);
+        });
+
         binding.btnBookAppointment.setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, BookingFormActivity.class);
             intent.putExtra("userId", currentUserId);
@@ -87,6 +92,12 @@ public class MainActivity extends AppCompatActivity {
                         if (userFullName != null && !userFullName.isEmpty()) {
                             binding.tvWelcomeName.setText("Halo, " + userFullName);
                         }
+                        String role = documentSnapshot.getString("role");
+                        if ("admin".equalsIgnoreCase(role)) {
+                            binding.btnAdminDashboard.setVisibility(View.VISIBLE);
+                        } else {
+                            binding.btnAdminDashboard.setVisibility(View.GONE);
+                        }
                     }
                 })
                 .addOnFailureListener(e -> {
@@ -103,7 +114,7 @@ public class MainActivity extends AppCompatActivity {
                         List<Appointment> list = new ArrayList<>();
                         for (DocumentSnapshot doc : queryDocumentSnapshots.getDocuments()) {
                             Appointment app = doc.toObject(Appointment.class);
-                            if (app != null && "Terjadwal".equalsIgnoreCase(app.getStatus())) {
+                            if (app != null && ("Terjadwal".equalsIgnoreCase(app.getStatus()) || "Menunggu Verifikasi".equalsIgnoreCase(app.getStatus()) || "Disetujui".equalsIgnoreCase(app.getStatus()))) {
                                 if (app.getAppointmentId() == null || app.getAppointmentId().isEmpty()) {
                                     app.setAppointmentId(doc.getId());
                                 }

@@ -18,7 +18,7 @@
     <string name="prompt_register">Belum punya akun? Daftar</string>
     <string name="prompt_login">Sudah punya akun? Masuk</string>
 
-    <!-- Dashboard -->
+    <!-- Dashboard Pasien -->
     <string name="welcome_user">Halo, %1$s</string>
     <string name="title_latest_appointment">Janji Temu Mendatang</string>
     <string name="no_appointment">Belum ada janji temu aktif</string>
@@ -49,4 +49,15 @@
     <string name="status_scheduled">Terjadwal</string>
     <string name="status_completed">Selesai</string>
     <string name="status_cancelled">Dibatalkan</string>
+    <string name="status_approved">Disetujui</string>
+    <string name="status_rejected">Ditolak</string>
+    <string name="status_pending">Menunggu Verifikasi</string>
+
+    <!-- Admin Side -->
+    <string name="title_admin_dashboard">Dashboard Admin</string>
+    <string name="subtitle_admin_dashboard">Verifikasi &amp; Kelola Jadwal Janji Temu</string>
+    <string name="title_admin_verify">Verifikasi Janji Temu</string>
+    <string name="btn_approve">Setujui Jadwal</string>
+    <string name="btn_reject">Tolak Jadwal</string>
+    <string name="btn_verify">Verifikasi</string>
 </resources>

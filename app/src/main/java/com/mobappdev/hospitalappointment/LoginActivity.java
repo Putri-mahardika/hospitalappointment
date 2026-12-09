@@ -9,6 +9,8 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FirebaseFirestore;
 import com.mobappdev.hospitalappointment.databinding.ActivityLoginBinding;
 
 public class LoginActivity extends AppCompatActivity {
@@ -66,14 +68,33 @@ public class LoginActivity extends AppCompatActivity {
 
         mAuth.signInWithEmailAndPassword(email, password)
                 .addOnCompleteListener(this, task -> {
-                    setLoading(false);
-                    if (task.isSuccessful()) {
-                        Toast.makeText(LoginActivity.this, "Berhasil masuk!", Toast.LENGTH_SHORT).show();
-                        Intent intent = new Intent(LoginActivity.this, MainActivity.class);
-                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                        startActivity(intent);
-                        finish();
+                    if (task.isSuccessful() && mAuth.getCurrentUser() != null) {
+                        FirebaseUser firebaseUser = mAuth.getCurrentUser();
+                        FirebaseFirestore.getInstance().collection("users").document(firebaseUser.getUid())
+                                .get()
+                                .addOnSuccessListener(doc -> {
+                                    setLoading(false);
+                                    Toast.makeText(LoginActivity.this, "Berhasil masuk!", Toast.LENGTH_SHORT).show();
+                                    Intent intent;
+                                    if (doc.exists() && "admin".equalsIgnoreCase(doc.getString("role"))) {
+                                        intent = new Intent(LoginActivity.this, AdminDashboardActivity.class);
+                                    } else {
+                                        intent = new Intent(LoginActivity.this, MainActivity.class);
+                                    }
+                                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                                    startActivity(intent);
+                                    finish();
+                                })
+                                .addOnFailureListener(e -> {
+                                    setLoading(false);
+                                    Toast.makeText(LoginActivity.this, "Berhasil masuk!", Toast.LENGTH_SHORT).show();
+                                    Intent intent = new Intent(LoginActivity.this, MainActivity.class);
+                                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                                    startActivity(intent);
+                                    finish();
+                                });
                     } else {
+                        setLoading(false);
                         String errorMsg = task.getException() != null ? task.getException().getMessage() : "Gagal masuk. Periksa email & kata sandi Anda.";
                         Toast.makeText(LoginActivity.this, "Gagal masuk: " + errorMsg, Toast.LENGTH_LONG).show();
                     }
