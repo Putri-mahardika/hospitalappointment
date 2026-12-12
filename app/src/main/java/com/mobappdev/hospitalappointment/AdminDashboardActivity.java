@@ -51,7 +51,7 @@ public class AdminDashboardActivity extends AppCompatActivity implements AdminAp
         binding.btnLogoutAdmin.setOnClickListener(v -> {
             mAuth.signOut();
             Toast.makeText(AdminDashboardActivity.this, "Berhasil keluar dari Admin", Toast.LENGTH_SHORT).show();
-            Intent intent = new Intent(AdminDashboardActivity.this, LoginActivity.class);
+            Intent intent = new Intent(AdminDashboardActivity.this, RoleSelectionActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
             finish();

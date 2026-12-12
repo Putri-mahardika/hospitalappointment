@@ -24,6 +24,12 @@
             </intent-filter>
         </activity>
 
+        <!-- Role Selection Entry Activity -->
+        <activity
+            android:name=".RoleSelectionActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
         <!-- Authentication Flow Activities -->
         <activity
             android:name=".LoginActivity"

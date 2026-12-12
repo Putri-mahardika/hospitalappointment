@@ -17,7 +17,7 @@
         <ImageView
             android:layout_width="80dp"
             android:layout_height="80dp"
-            android:layout_marginTop="32dp"
+            android:layout_marginTop="24dp"
             android:contentDescription="@string/app_name"
             android:src="@drawable/ic_hospital_logo" />
 
@@ -41,7 +41,7 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
+            android:layout_marginTop="24dp"
             app:cardCornerRadius="16dp"
             app:cardElevation="2dp"
             app:strokeColor="@color/gray_200"
@@ -113,6 +113,15 @@
                     android:layout_marginTop="8dp"
                     android:text="@string/prompt_register"
                     android:textColor="@color/teal_700" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSwitchRole"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="← Ganti Peran (Pilih Admin / Pasien)"
+                    android:textColor="@color/gray_500"
+                    android:textSize="13sp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

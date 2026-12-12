@@ -60,7 +60,7 @@ public class MainActivity extends AppCompatActivity {
         binding.btnLogout.setOnClickListener(v -> {
             mAuth.signOut();
             Toast.makeText(MainActivity.this, "Berhasil keluar", Toast.LENGTH_SHORT).show();
-            navigateToLogin();
+            navigateToRoleSelection();
         });
 
         binding.btnAdminDashboard.setOnClickListener(v -> {
@@ -156,6 +156,13 @@ public class MainActivity extends AppCompatActivity {
 
     private void navigateToLogin() {
         Intent intent = new Intent(MainActivity.this, LoginActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
+    }
+
+    private void navigateToRoleSelection() {
+        Intent intent = new Intent(MainActivity.this, RoleSelectionActivity.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
         finish();
