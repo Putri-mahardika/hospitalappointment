@@ -80,13 +80,13 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:background="@drawable/ic_hospital_logo"
-                        android:backgroundTint="@color/status_scheduled_bg"
+                        android:backgroundTint="@color/status_pending_bg"
                         android:paddingHorizontal="12dp"
                         android:paddingVertical="4dp"
-                        android:textColor="@color/status_scheduled_text"
+                        android:textColor="@color/status_pending_text"
                         android:textSize="13sp"
                         android:textStyle="bold"
-                        tools:text="Terjadwal" />
+                        tools:text="Menunggu Verifikasi" />
                 </LinearLayout>
 
                 <!-- Ticket Body -->
@@ -177,6 +177,36 @@
                         android:textColor="@color/gray_700"
                         android:textSize="14sp"
                         tools:text="Pemeriksaan rutin kesehatan" />
+
+                    <!-- Rejection Reason Container -->
+                    <LinearLayout
+                        android:id="@+id/layoutRejectionReason"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:background="@color/status_rejected_bg"
+                        android:orientation="vertical"
+                        android:padding="12dp"
+                        android:visibility="gone"
+                        tools:visibility="visible">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Catatan / Alasan Penolakan:"
+                            android:textColor="@color/status_rejected_text"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvRejectionReason"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:textColor="@color/status_rejected_text"
+                            android:textSize="13sp"
+                            tools:text="Dokter berhalangan hadir pada tanggal tersebut." />
+                    </LinearLayout>
 
                 </LinearLayout>
             </LinearLayout>

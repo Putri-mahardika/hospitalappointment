@@ -103,14 +103,27 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@drawable/ic_hospital_logo"
-                android:backgroundTint="@color/status_scheduled_bg"
+                android:backgroundTint="@color/status_pending_bg"
                 android:paddingHorizontal="10dp"
                 android:paddingVertical="4dp"
-                android:textColor="@color/status_scheduled_text"
+                android:textColor="@color/status_pending_text"
                 android:textSize="12sp"
                 android:textStyle="bold"
-                tools:text="Terjadwal" />
+                tools:text="Menunggu Verifikasi" />
         </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvRejectionReason"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@color/status_rejected_bg"
+            android:padding="8dp"
+            android:textColor="@color/status_rejected_text"
+            android:textSize="12sp"
+            android:visibility="gone"
+            tools:text="Alasan Penolakan: Dokter berhalangan hadir pada slot waktu tersebut."
+            tools:visibility="visible" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCancel"

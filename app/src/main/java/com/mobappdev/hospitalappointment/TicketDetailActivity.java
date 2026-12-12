@@ -3,6 +3,7 @@ package com.mobappdev.hospitalappointment;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -57,19 +58,36 @@ public class TicketDetailActivity extends AppCompatActivity {
                         Appointment appointment = documentSnapshot.toObject(Appointment.class);
                         if (appointment != null) {
                             binding.tvQueueNumber.setText(appointment.getQueueNumber());
-                            
-                            String status = appointment.getStatus() != null ? appointment.getStatus() : "Terjadwal";
+
+                            String status = appointment.getStatus() != null ? appointment.getStatus() : "Menunggu Verifikasi";
                             binding.tvStatus.setText(status);
 
-                            if ("Dibatalkan".equalsIgnoreCase(status)) {
+                            if ("Disetujui".equalsIgnoreCase(status)) {
+                                binding.tvStatus.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.status_approved_bg)));
+                                binding.tvStatus.setTextColor(ContextCompat.getColor(this, R.color.status_approved_text));
+                                binding.layoutRejectionReason.setVisibility(View.GONE);
+                            } else if ("Ditolak".equalsIgnoreCase(status)) {
+                                binding.tvStatus.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.status_rejected_bg)));
+                                binding.tvStatus.setTextColor(ContextCompat.getColor(this, R.color.status_rejected_text));
+                                if (appointment.getRejectionReason() != null && !appointment.getRejectionReason().isEmpty()) {
+                                    binding.tvRejectionReason.setText(appointment.getRejectionReason());
+                                    binding.layoutRejectionReason.setVisibility(View.VISIBLE);
+                                } else {
+                                    binding.layoutRejectionReason.setVisibility(View.GONE);
+                                }
+                            } else if ("Dibatalkan".equalsIgnoreCase(status)) {
                                 binding.tvStatus.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.status_cancelled_bg)));
                                 binding.tvStatus.setTextColor(ContextCompat.getColor(this, R.color.status_cancelled_text));
+                                binding.layoutRejectionReason.setVisibility(View.GONE);
                             } else if ("Selesai".equalsIgnoreCase(status)) {
                                 binding.tvStatus.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.status_completed_bg)));
                                 binding.tvStatus.setTextColor(ContextCompat.getColor(this, R.color.status_completed_text));
+                                binding.layoutRejectionReason.setVisibility(View.GONE);
                             } else {
-                                binding.tvStatus.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.status_scheduled_bg)));
-                                binding.tvStatus.setTextColor(ContextCompat.getColor(this, R.color.status_scheduled_text));
+                                // Menunggu Verifikasi / Terjadwal
+                                binding.tvStatus.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.status_pending_bg)));
+                                binding.tvStatus.setTextColor(ContextCompat.getColor(this, R.color.status_pending_text));
+                                binding.layoutRejectionReason.setVisibility(View.GONE);
                             }
 
                             binding.tvPatientName.setText(appointment.getPatientName());

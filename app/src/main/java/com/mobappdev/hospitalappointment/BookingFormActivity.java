@@ -228,7 +228,7 @@ public class BookingFormActivity extends AppCompatActivity {
         appointmentMap.put("visitType", visitType);
         appointmentMap.put("complaint", complaint);
         appointmentMap.put("queueNumber", queueNumber);
-        appointmentMap.put("status", "Terjadwal");
+        appointmentMap.put("status", "Menunggu Verifikasi");
         appointmentMap.put("createdAt", FieldValue.serverTimestamp());
 
         db.collection("appointments")
