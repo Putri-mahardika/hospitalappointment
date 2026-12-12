@@ -16,8 +16,11 @@ public class Appointment {
     private String complaint;
     private String queueNumber;
     private String status;
+    private String rejectionReason;
     @ServerTimestamp
     private Date createdAt;
+    @ServerTimestamp
+    private Date verifiedAt;
 
     public Appointment() {
         // Default constructor required for Firestore serialization
@@ -136,11 +139,27 @@ public class Appointment {
         this.status = status;
     }
 
+    public String getRejectionReason() {
+        return rejectionReason;
+    }
+
+    public void setRejectionReason(String rejectionReason) {
+        this.rejectionReason = rejectionReason;
+    }
+
     public Date getCreatedAt() {
         return createdAt;
     }
 
     public void setCreatedAt(Date createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public Date getVerifiedAt() {
+        return verifiedAt;
+    }
+
+    public void setVerifiedAt(Date verifiedAt) {
+        this.verifiedAt = verifiedAt;
     }
 }
