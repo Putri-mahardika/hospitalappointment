@@ -126,6 +126,22 @@
                 app:strokeWidth="1.5dp" />
         </LinearLayout>
 
+        <!-- Terms & JS Estimator Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTermsInfo"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="@color/blue_50"
+            android:text="@string/btn_terms_info"
+            android:textColor="@color/blue_700"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:cornerRadius="14dp"
+            app:icon="@drawable/ic_clock"
+            app:iconTint="@color/blue_700" />
+
         <!-- Latest Active Appointment Section -->
         <TextView
             android:layout_width="wrap_content"
