@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pusat Bantuan & Kalkulator Kesehatan - MedQueue</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: #F8FAFC;
+            color: #1E293B;
+            padding: 16px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .header-card {
+            background: linear-gradient(135deg, #00695C, #0284C7);
+            color: #FFFFFF;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px rgba(0, 105, 92, 0.15);
+        }
+        .header-card h1 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .header-card p {
+            color: #E2E8F0;
+            font-size: 13px;
+        }
+        .card {
+            background-color: #FFFFFF;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid #E2E8F0;
+        }
+        h2 {
+            color: #00695C;
+            font-size: 17px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .search-box {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1.5px solid #CBD5E1;
+            font-size: 14px;
+            margin-bottom: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .search-box:focus {
+            border-color: #00897B;
+        }
+        .faq-item {
+            border-bottom: 1px solid #F1F5F9;
+            padding: 12px 0;
+        }
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        .faq-question {
+            font-weight: 600;
+            color: #0F172A;
+            margin-bottom: 4px;
+            cursor: pointer;
+        }
+        .faq-answer {
+            color: #475569;
+            font-size: 13px;
+        }
+        .form-group {
+            margin-bottom: 12px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 13px;
+            color: #334155;
+            margin-bottom: 4px;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid #CBD5E1;
+            font-size: 14px;
+            outline: none;
+        }
+        input[type="number"]:focus {
+            border-color: #00897B;
+        }
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            background-color: #00897B;
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: background-color 0.2s;
+        }
+        .btn:active {
+            background-color: #00695C;
+        }
+        .btn-outline {
+            background-color: transparent;
+            border: 1.5px solid #00897B;
+            color: #00897B;
+        }
+        .btn-secondary {
+            background-color: #0284C7;
+        }
+        .result-card {
+            display: none;
+            margin-top: 14px;
+            padding: 16px;
+            border-radius: 12px;
+            background-color: #F0FDF4;
+            border: 1px solid #BBF7D0;
+        }
+        .result-card.warning {
+            background-color: #FEF2F2;
+            border-color: #FECACA;
+        }
+        .result-title {
+            font-weight: 700;
+            font-size: 15px;
+            color: #166534;
+            margin-bottom: 6px;
+        }
+        .result-card.warning .result-title {
+            color: #991B1B;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background-color: rgba(255,255,255,0.25);
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Banner -->
+    <div class="header-card">
+        <span class="badge">Interactive Web Helper</span>
+        <h1 style="margin-top: 6px;">Pusat Bantuan & Kalkulator BMI</h1>
+        <p>Fitur interaktif berbasis JavaScript untuk mencari jawaban FAQ dan mengukur status kesehatan tubuh Anda.</p>
+    </div>
+
+    <!-- FAQ Live Search Section -->
+    <div class="card">
+        <h2>🔍 Cari FAQ & Informasi RS</h2>
+        <label for="faqSearchInput" style="display:none;">Cari FAQ</label>
+        <input type="text" id="faqSearchInput" class="search-box" onkeyup="filterFaqJS()" placeholder="Ketik kata kunci (contoh: antrean, waktu, poli, registrasi)...">
+
+        <div id="faqList">
+            <div class="faq-item">
+                <div class="faq-question">❓ Bagaimana cara membuat janji temu?</div>
+                <div class="faq-answer">Pilih menu "Buat Janji Temu Baru" di dashboard, isi formulir dengan lengkap, pilih tanggal dan slot jam yang diinginkan, lalu klik Ajukan.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">❓ Kapan nomor antrean akan dikirimkan?</div>
+                <div class="faq-answer">Nomor antrean langsung terbit otomatis saat pengajuan dan akan diverifikasi oleh petugas admin RS.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">❓ Berapa lama waktu tunggu di Poli Umum?</div>
+                <div class="faq-answer">Rata-rata waktu pelayanan Poli Umum adalah 15 menit per pasien. Pasien disarankan datang 15 menit sebelum slot waktu.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">❓ Apakah bisa membatalkan janji temu?</div>
+                <div class="faq-answer">Ya, pembatalan dapat dilakukan via menu "Riwayat Janji Temu" selama status masih dalam peninjauan atau belum selesai.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive JS BMI Calculator -->
+    <div class="card">
+        <h2>⚖️ Kalkulator BMI & Rekomendasi Poli (JS)</h2>
+        <p style="color: #64748B; margin-bottom: 12px; font-size: 13px;">Hitung Indeks Massa Tubuh Anda secara cepat menggunakan JavaScript:</p>
+
+        <div class="form-group">
+            <label for="inputHeight">Tinggi Badan (cm):</label>
+            <input type="number" id="inputHeight" value="170" placeholder="170">
+        </div>
+        <div class="form-group">
+            <label for="inputWeight">Berat Badan (kg):</label>
+            <input type="number" id="inputWeight" value="65" placeholder="65">
+        </div>
+
+        <button class="btn" onclick="hitungBmiJS()">Hitung Status BMI (JS Engine)</button>
+
+        <div id="bmiResult" class="result-card">
+            <div class="result-title" id="bmiStatusTitle">Kategori BMI: Normal</div>
+            <p>Skor BMI Anda: <strong id="bmiScoreText">22.5</strong></p>
+            <p style="margin-top: 6px;">Rekomendasi Layanan: <span id="bmiPoliRecommend">Poli Umum untuk pemeriksaan rutin</span></p>
+        </div>
+    </div>
+
+    <!-- Native Bridge Action Buttons -->
+    <div class="card">
+        <h2>📱 Akses Fitur Native (JS Bridge)</h2>
+        <button class="btn btn-secondary" onclick="salinHasilJS()">Salin Status BMI ke Native Clipboard</button>
+        <button class="btn btn-outline" style="margin-top: 8px;" onclick="tutupWebViewJS()">Tutup Halaman Web</button>
+    </div>
+
+    <script>
+        var currentBmiSummary = "Belum dihitung";
+
+        function filterFaqJS() {
+            var input = document.getElementById('faqSearchInput');
+            var filter = input.value.toLowerCase();
+            var items = document.getElementsByClassName('faq-item');
+
+            for (var i = 0; i < items.length; i++) {
+                var text = items[i].innerText.toLowerCase();
+                if (text.indexOf(filter) > -1) {
+                    items[i].style.display = "";
+                } else {
+                    items[i].style.display = "none";
+                }
+            }
+        }
+
+        function hitungBmiJS() {
+            var heightCm = parseFloat(document.getElementById('inputHeight').value);
+            var weightKg = parseFloat(document.getElementById('inputWeight').value);
+
+            if (!heightCm || !weightKg || heightCm <= 0 || weightKg <= 0) {
+                if (typeof Android !== 'undefined' && Android.showToast) {
+                    Android.showToast('Masukkan nilai tinggi dan berat badan yang valid!');
+                } else {
+                    alert('Masukkan nilai tinggi dan berat badan yang valid!');
+                }
+                return;
+            }
+
+            var heightM = heightCm / 100;
+            var bmi = weightKg / (heightM * heightM);
+            var bmiRounded = bmi.toFixed(1);
+
+            var category = "";
+            var recommend = "";
+            var isWarning = false;
+
+            if (bmi < 18.5) {
+                category = "Kategori: Berat Badan Kurang (Underweight)";
+                recommend = "Disarankan konsultasi ke Poli Penyakit Dalam / Ahli Gizi";
+                isWarning = true;
+            } else if (bmi >= 18.5 && bmi < 25) {
+                category = "Kategori: Normal / Ideal";
+                recommend = "Pertahankan pola hidup sehat & lakukan cek rutin di Poli Umum";
+                isWarning = false;
+            } else if (bmi >= 25 && bmi < 30) {
+                category = "Kategori: Kelebihan Berat Badan (Overweight)";
+                recommend = "Disarankan konsultasi pola makan ke Poli Penyakit Dalam";
+                isWarning = true;
+            } else {
+                category = "Kategori: Obesitas";
+                recommend = "Sangat disarankan pemeriksaan menyeluruh di Poli Penyakit Dalam";
+                isWarning = true;
+            }
+
+            var resultCard = document.getElementById('bmiResult');
+            document.getElementById('bmiStatusTitle').innerText = category;
+            document.getElementById('bmiScoreText').innerText = bmiRounded;
+            document.getElementById('bmiPoliRecommend').innerText = recommend;
+
+            if (isWarning) {
+                resultCard.className = "result-card warning";
+            } else {
+                resultCard.className = "result-card";
+            }
+
+            resultCard.style.display = "block";
+            currentBmiSummary = "Status BMI: " + bmiRounded + " (" + category + "). " + recommend;
+
+            // Trigger JS Bridge to Android
+            if (typeof Android !== 'undefined' && Android.showToast) {
+                Android.showToast('Perhitungan JS Selesai! BMI Anda: ' + bmiRounded);
+            }
+        }
+
+        function salinHasilJS() {
+            if (typeof Android !== 'undefined' && Android.copyToClipboard) {
+                Android.copyToClipboard(currentBmiSummary);
+            } else {
+                alert('Pesan JS: ' + currentBmiSummary);
+            }
+        }
+
+        function tutupWebViewJS() {
+            if (typeof Android !== 'undefined' && Android.closePage) {
+                Android.closePage();
+            } else {
+                window.history.back();
+            }
+        }
+    </script>
+</body>
+</html>
