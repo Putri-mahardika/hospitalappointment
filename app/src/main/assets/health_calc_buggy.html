@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Kesehatan & Info</title>
+    <style>
+        body { font-family: sans-serif; padding: 16px; background-color: #F8FAFC; color: #333; }
+        .card { background: white; padding: 16px; border-radius: 12px; margin-bottom: 12px; border: 1px solid #E2E8F0; }
+        .btn { width: 100%; padding: 12px; background: #00897B; color: white; border: none; border-radius: 8px; font-weight: bold; margin-top: 8px; }
+        input { width: 100%; padding: 8px; margin-bottom: 8px; border: 1px solid #CCC; border-radius: 6px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>🏥 Kalkulator Indeks Masa Tubuh (BMI)</h2>
+        <label for="height">Tinggi Badan (cm):</label>
+        <input type="number" id="height" placeholder="Contoh: 170">
+
+        <label for="weight">Berat Badan (kg):</label>
+        <input type="number" id="weight" placeholder="Contoh: 65">
+
+        <button class="btn" onclick="calculateBmi()">Hitung BMI</button>
+        <div id="result" style="margin-top: 10px; font-weight: bold;"></div>
+    </div>
+
+    <script>
+        function calculateBmi() {
+            var h = parseFloat(document.getElementById('height').value);
+            var w = parseFloat(document.getElementById('weight').value);
+
+            // BUG 1: Potential Division by Zero if h is 0, resulting in Infinity or NaN
+            var hMeter = h / 100;
+            var bmi = w / (hMeter * hMeter);
+
+            var status = "";
+
+            // BUG 2: Assignment operator in conditional instead of comparison (bmi = 25)!
+            if (bmi = 25) {
+                status = "Overweight / Obesitas";
+            } else if (bmi < 18.5) {
+                status = "Kurus";
+            } else {
+                status = "Normal";
+            }
+
+            document.getElementById('result').innerText = "BMI Anda: " + bmi + " (" + status + ")";
+
+            // Trigger Android Bridge
+            if (typeof Android !== 'undefined') {
+                Android.showToast("Hasil BMI: " + bmi);
+            }
+        }
+    </script>
+</body>
+</html>

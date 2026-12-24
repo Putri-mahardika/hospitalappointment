@@ -126,6 +126,22 @@
                 app:strokeWidth="1.5dp" />
         </LinearLayout>
 
+        <!-- Health Calc Buggy Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHealthCalcBuggy"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="@color/teal_50"
+            android:text="@string/btn_health_calc_buggy"
+            android:textColor="@color/teal_800"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:cornerRadius="14dp"
+            app:icon="@drawable/ic_medical_services"
+            app:iconTint="@color/teal_800" />
+
         <!-- Latest Active Appointment Section -->
         <TextView
             android:layout_width="wrap_content"

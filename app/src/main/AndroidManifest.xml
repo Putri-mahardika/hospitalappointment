@@ -76,6 +76,12 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- Health Calculator Buggy Activity (For AI Review Test) -->
+        <activity
+            android:name=".HealthCalcBuggyActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
     </application>
 
 </manifest>
