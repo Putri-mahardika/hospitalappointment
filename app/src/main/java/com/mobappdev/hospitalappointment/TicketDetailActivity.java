@@ -57,49 +57,60 @@ public class TicketDetailActivity extends AppCompatActivity {
                     if (documentSnapshot.exists()) {
                         Appointment appointment = documentSnapshot.toObject(Appointment.class);
                         if (appointment != null) {
-                            binding.tvQueueNumber.setText(appointment.getQueueNumber());
+                            binding.tvQueueNumber.setText(displayValue(appointment.getQueueNumber(), "-"));
 
-                            String status = appointment.getStatus() != null ? appointment.getStatus() : "Menunggu Verifikasi";
+                            String status = displayValue(appointment.getStatus(), "Menunggu Verifikasi");
                             binding.tvStatus.setText(status);
 
-                            if ("Disetujui".equalsIgnoreCase(status)) {
-                                binding.tvStatus.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.status_approved_bg)));
-                                binding.tvStatus.setTextColor(ContextCompat.getColor(this, R.color.status_approved_text));
-                                binding.layoutRejectionReason.setVisibility(View.GONE);
-                            } else if ("Ditolak".equalsIgnoreCase(status)) {
-                                binding.tvStatus.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.status_rejected_bg)));
-                                binding.tvStatus.setTextColor(ContextCompat.getColor(this, R.color.status_rejected_text));
-                                if (appointment.getRejectionReason() != null && !appointment.getRejectionReason().isEmpty()) {
-                                    binding.tvRejectionReason.setText(appointment.getRejectionReason());
-                                    binding.layoutRejectionReason.setVisibility(View.VISIBLE);
-                                } else {
-                                    binding.layoutRejectionReason.setVisibility(View.GONE);
-                                }
-                            } else if ("Dibatalkan".equalsIgnoreCase(status)) {
-                                binding.tvStatus.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.status_cancelled_bg)));
-                                binding.tvStatus.setTextColor(ContextCompat.getColor(this, R.color.status_cancelled_text));
-                                binding.layoutRejectionReason.setVisibility(View.GONE);
-                            } else if ("Selesai".equalsIgnoreCase(status)) {
-                                binding.tvStatus.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.status_completed_bg)));
-                                binding.tvStatus.setTextColor(ContextCompat.getColor(this, R.color.status_completed_text));
-                                binding.layoutRejectionReason.setVisibility(View.GONE);
-                            } else {
-                                // Menunggu Verifikasi / Terjadwal
-                                binding.tvStatus.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.status_pending_bg)));
-                                binding.tvStatus.setTextColor(ContextCompat.getColor(this, R.color.status_pending_text));
-                                binding.layoutRejectionReason.setVisibility(View.GONE);
-                            }
+                            showStatus(status, appointment.getRejectionReason());
 
-                            binding.tvPatientName.setText(appointment.getPatientName());
-                            binding.tvDeptAndDoctor.setText(appointment.getDepartment() + " - " + (appointment.getDoctorName() != null ? appointment.getDoctorName() : ""));
-                            binding.tvDateTime.setText(appointment.getVisitDate() + " | " + appointment.getTimeSlot());
-                            binding.tvVisitType.setText(appointment.getVisitType());
-                            binding.tvComplaint.setText(appointment.getComplaint());
+                            binding.tvPatientName.setText(displayValue(appointment.getPatientName(), "-"));
+                            binding.tvDeptAndDoctor.setText(displayValue(appointment.getDepartment(), "-")
+                                    + " - " + displayValue(appointment.getDoctorName(), "-"));
+                            binding.tvDateTime.setText(displayValue(appointment.getVisitDate(), "-")
+                                    + " | " + displayValue(appointment.getTimeSlot(), "-"));
+                            binding.tvVisitType.setText(displayValue(appointment.getVisitType(), "-"));
+                            binding.tvComplaint.setText(displayValue(appointment.getComplaint(), "-"));
+                        } else {
+                            Toast.makeText(TicketDetailActivity.this, "Data tiket tidak dapat dibaca", Toast.LENGTH_SHORT).show();
                         }
                     } else {
                         Toast.makeText(TicketDetailActivity.this, "Data tiket tidak ditemukan", Toast.LENGTH_SHORT).show();
                     }
                 })
                 .addOnFailureListener(e -> Toast.makeText(TicketDetailActivity.this, "Gagal memuat tiket: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+    }
+
+    private void showStatus(String status, String rejectionReason) {
+        int backgroundColor = R.color.status_pending_bg;
+        int textColor = R.color.status_pending_text;
+
+        if ("Disetujui".equalsIgnoreCase(status)) {
+            backgroundColor = R.color.status_approved_bg;
+            textColor = R.color.status_approved_text;
+        } else if ("Ditolak".equalsIgnoreCase(status)) {
+            backgroundColor = R.color.status_rejected_bg;
+            textColor = R.color.status_rejected_text;
+        } else if ("Dibatalkan".equalsIgnoreCase(status)) {
+            backgroundColor = R.color.status_cancelled_bg;
+            textColor = R.color.status_cancelled_text;
+        } else if ("Selesai".equalsIgnoreCase(status)) {
+            backgroundColor = R.color.status_completed_bg;
+            textColor = R.color.status_completed_text;
+        }
+
+        binding.tvStatus.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, backgroundColor)));
+        binding.tvStatus.setTextColor(ContextCompat.getColor(this, textColor));
+
+        if ("Ditolak".equalsIgnoreCase(status) && rejectionReason != null && !rejectionReason.trim().isEmpty()) {
+            binding.tvRejectionReason.setText(rejectionReason.trim());
+            binding.layoutRejectionReason.setVisibility(View.VISIBLE);
+        } else {
+            binding.layoutRejectionReason.setVisibility(View.GONE);
+        }
+    }
+
+    private String displayValue(String value, String fallback) {
+        return value == null || value.trim().isEmpty() ? fallback : value.trim();
     }
 }
