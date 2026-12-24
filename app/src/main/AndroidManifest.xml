@@ -76,7 +76,7 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
-        <!-- Terms & JS Calculator WebView Activity -->
+        <!-- Native Terms and Queue Calculator Activity -->
         <activity
             android:name=".TermsInfoActivity"
             android:exported="false"
