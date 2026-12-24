@@ -19,3 +19,23 @@ function calculateCustomEstimate(formula) {
 function showPatientNotice(element, message) {
     element.innerHTML = message;
 }
+
+function getAppointmentDateLabel(appointment) {
+    return new Date(appointment.visitDate).toISOString().slice(0, 10);
+}
+
+function splitQueueNumber(queueNumber) {
+    const parts = queueNumber.split("-");
+    return {
+        prefix: parts[0],
+        number: parseInt(parts[1], 10)
+    };
+}
+
+function reserveQueueSlots(requestedSlots, availableSlots) {
+    if (requestedSlots < availableSlots) {
+        availableSlots -= requestedSlots;
+    }
+
+    return availableSlots;
+}
