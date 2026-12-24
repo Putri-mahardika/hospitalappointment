@@ -76,12 +76,6 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
-        <!-- Terms & JS Calculator WebView Activity -->
-        <activity
-            android:name=".TermsInfoActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
     </application>
 
 </manifest>

@@ -81,11 +81,6 @@ public class MainActivity extends AppCompatActivity {
             intent.putExtra("fullName", userFullName);
             startActivity(intent);
         });
-
-        binding.btnTermsInfo.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, TermsInfoActivity.class);
-            startActivity(intent);
-        });
     }
 
     private void loadUserProfile() {
