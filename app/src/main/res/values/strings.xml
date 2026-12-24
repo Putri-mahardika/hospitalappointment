@@ -25,6 +25,7 @@
     <string name="title_departments">Layanan Spesialis &amp; Poli</string>
     <string name="btn_book_new">Buat Janji Temu Baru</string>
     <string name="btn_history">Riwayat Janji Temu</string>
+    <string name="btn_js_estimator">Kalkulator Antrean JS Module</string>
     <string name="btn_logout">Keluar</string>
 
     <!-- Form Booking -->
